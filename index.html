@@ -872,7 +872,8 @@ window.MN_CONFIG.publicDemo = true;</script><script>/* =========================
       var framed = false; try { framed = global.self !== global.top; } catch (e) { framed = true; }
       if (global.MN_BUNDLED && framed && global.tableau && global.tableau.extensions) {
         try {
-          return withTimeout(global.tableau.extensions.initializeAsync(), 8000, 'init').then(function () {}, function () {});
+          // Fire-and-forget: inside a plain Web Page object this never resolves, so never wait on it.
+          global.tableau.extensions.initializeAsync().then(function () {}, function () {});
         } catch (e) { /* ignore */ }
       }
       return Promise.resolve();
